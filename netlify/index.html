@@ -97,16 +97,28 @@
 </div>
 
 <script>
-const DEFAULT_API = localStorage.getItem("dg_api") || "http://127.0.0.1:8000/api/v1";
+const AUTO_DEFAULT = location.hostname.includes("netlify.app")
+  ? "https://diagnogen-api.onrender.com/api/v1"
+  : "http://127.0.0.1:8000/api/v1";
+const DEFAULT_API = localStorage.getItem("dg_api") || AUTO_DEFAULT;
 const apiInput = document.getElementById("apiUrl");
 apiInput.value = DEFAULT_API;
-apiInput.addEventListener("change", () => { localStorage.setItem("dg_api", apiInput.value.trim()); checkHealth(); });
+function normApi(u) {
+  u = u.trim().replace(/\/+$/, "");
+  if (u && !u.endsWith("/api/v1")) u += "/api/v1";
+  return u;
+}
+apiInput.addEventListener("change", () => {
+  apiInput.value = normApi(apiInput.value);
+  localStorage.setItem("dg_api", apiInput.value);
+  checkHealth();
+});
 
 let TOKEN = localStorage.getItem("dg_token") || "";
 let SYMPTOMS = [];
 
 async function api(path, opts = {}) {
-  const base = apiInput.value.trim().replace(/\/$/, "");
+  const base = normApi(apiInput.value);
   const headers = { "Content-Type": "application/json", ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) };
   const r = await fetch(base + path, { ...opts, headers });
   const data = r.status !== 204 && r.headers.get("content-type")?.includes("json") ? await r.json() : null;
