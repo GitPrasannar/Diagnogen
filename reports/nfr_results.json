@@ -1,0 +1,21 @@
+{
+ "p50_ms": 19.1,
+ "p95_ms": 27.8,
+ "max_ms": 515.0,
+ "concurrent_requests": 500,
+ "threads": 50,
+ "throughput_rps": 42.8,
+ "errors": 0,
+ "top1_full": 0.9923,
+ "top1_30": 0.9872,
+ "top3_50": 0.9938,
+ "top1_60": 0.9002,
+ "baseline_rf_top1_60": 0.7177,
+ "extraction_f1_handwritten": 0.9827,
+ "negation_leak": 0.0,
+ "fuzz_cases": 1000,
+ "fuzz_5xx": 0,
+ "service_peak_rss_mb": 212.6,
+ "red_flag_cases": 10,
+ "red_flag_recall": 1.0
+}

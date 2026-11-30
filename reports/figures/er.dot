@@ -1,0 +1,19 @@
+digraph G { rankdir=LR; pad=0.3; nodesep=0.6; ranksep=1.0;
+ node [shape=plain fontname="Arial" fontsize=11];
+ edge [fontname="Arial" fontsize=10 color="#44546A" penwidth=1.2 arrowhead=crow arrowtail=tee dir=both];
+ users [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#1F3A93"><tr><td bgcolor="#002060"><font color="white"><b>USERS</b></font></td></tr>
+ <tr><td align="left"><b>PK</b> user_id INTEGER</td></tr><tr><td align="left">email TEXT UNIQUE NOT NULL</td></tr><tr><td align="left">full_name TEXT</td></tr>
+ <tr><td align="left">password_hash TEXT (PBKDF2)</td></tr><tr><td align="left">role CHECK(user|admin)</td></tr><tr><td align="left">created_at TEXT</td></tr></table>>];
+ pred [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#1F3A93"><tr><td bgcolor="#002060"><font color="white"><b>PREDICTIONS</b></font></td></tr>
+ <tr><td align="left"><b>PK</b> prediction_id INTEGER</td></tr><tr><td align="left"><b>FK</b> user_id → USERS</td></tr><tr><td align="left">input_text TEXT</td></tr>
+ <tr><td align="left">symptoms_json TEXT</td></tr><tr><td align="left">top_disease TEXT</td></tr><tr><td align="left">confidence REAL</td></tr><tr><td align="left">triage_level TEXT</td></tr>
+ <tr><td align="left">result_json TEXT</td></tr><tr><td align="left"><b>FK</b> model_version → REGISTRY</td></tr><tr><td align="left">created_at TEXT</td></tr>
+ <tr><td align="left" bgcolor="#FFF4D6">IDX (user_id, created_at DESC)</td></tr></table>>];
+ reg [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#1F3A93"><tr><td bgcolor="#002060"><font color="white"><b>MODEL_REGISTRY</b></font></td></tr>
+ <tr><td align="left"><b>PK</b> version TEXT</td></tr><tr><td align="left">algorithm TEXT</td></tr><tr><td align="left">cv_accuracy REAL</td></tr><tr><td align="left">metrics_json TEXT</td></tr>
+ <tr><td align="left">is_active INTEGER</td></tr><tr><td align="left">created_at TEXT</td></tr></table>>];
+ audit [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#1F3A93"><tr><td bgcolor="#002060"><font color="white"><b>AUDIT_LOG</b></font></td></tr>
+ <tr><td align="left"><b>PK</b> log_id INTEGER</td></tr><tr><td align="left"><b>FK</b> user_id → USERS (nullable)</td></tr><tr><td align="left">action TEXT</td></tr>
+ <tr><td align="left">detail TEXT (masked)</td></tr><tr><td align="left">created_at TEXT</td></tr></table>>];
+ users -> pred [label="  1 : N  makes"]; users -> audit [label="  1 : N  generates"]; reg -> pred [label="  1 : N  produces"];
+}

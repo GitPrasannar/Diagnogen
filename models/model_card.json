@@ -1,0 +1,22 @@
+{
+  "version": "rf-20261130-1150",
+  "algorithm": "RandomForestClassifier (200 trees) + symptom-dropout augmentation (30 copies, 0-65%)",
+  "params": {
+    "n_estimators": 200,
+    "max_depth": 24,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "n_profiles": 305,
+  "n_training_rows_after_augmentation": 9455,
+  "n_features": 131,
+  "n_classes": 41,
+  "cv_accuracy": 1.0,
+  "cv_macro_f1": 1.0,
+  "train_seconds": 0.674,
+  "abstain_threshold": 0.4,
+  "data_sha256": "59e5728151d01602",
+  "trained_at": "2026-11-30T11:50:23+00:00"
+}

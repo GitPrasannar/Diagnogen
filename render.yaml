@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: diagnogen-api
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile.api
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DIAGNOGEN_JWT_SECRET
+        generateValue: true
+      - key: DIAGNOGEN_DATABASE_URL
+        sync: false

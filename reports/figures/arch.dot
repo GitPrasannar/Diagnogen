@@ -1,0 +1,28 @@
+digraph G { rankdir=TB; newrank=true; nodesep=0.35; ranksep=0.45; bgcolor="white"; pad=0.3;
+ node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 color="#1F3A93" fillcolor="#EEF2FB" penwidth=1.3 margin="0.18,0.10"];
+ edge [color="#44546A" penwidth=1.3 arrowsize=0.8 fontname="Arial" fontsize=10 fontcolor="#44546A"];
+ subgraph cluster_c { label="CLIENT LAYER"; fontname="Arial Bold"; fontsize=12; fontcolor="#002060"; style="rounded,filled"; fillcolor="#F7F8FC"; color="#B8C2DE";
+   user [label="Patient / User\n(Web browser, mobile browser)" shape=box fillcolor="#FFF4D6" color="#C98A00"];
+   admin [label="Administrator\n(model & data steward)" fillcolor="#FFF4D6" color="#C98A00"]; }
+ subgraph cluster_p { label="PRESENTATION LAYER"; fontname="Arial Bold"; fontsize=12; fontcolor="#002060"; style="rounded,filled"; fillcolor="#F7F8FC"; color="#B8C2DE";
+   ui [label="Streamlit Web UI\nLogin · Symptom entry · Results · History · Admin"]; }
+ subgraph cluster_g { label="GATEWAY & API LAYER"; fontname="Arial Bold"; fontsize=12; fontcolor="#002060"; style="rounded,filled"; fillcolor="#F7F8FC"; color="#B8C2DE";
+   ngx [label="Nginx reverse proxy\nTLS termination · gzip · static cache"];
+   api [label="FastAPI REST service  /api/v1\nJWT auth · Pydantic validation · rate limiting · error handler · timing"]; }
+ subgraph cluster_s { label="INTELLIGENCE & SERVICE LAYER"; fontname="Arial Bold"; fontsize=12; fontcolor="#002060"; style="rounded,filled"; fillcolor="#F7F8FC"; color="#B8C2DE";
+   nlp [label="NLP Symptom Extractor\nlexicon · aliases · fuzzy · negation"];
+   ml [label="Prediction Engine\nRandom Forest (100 trees)\ntop-3 + confidence + abstention" fillcolor="#DCE6F8"];
+   tri [label="Red-flag Triage Engine\nrule base + severity score" fillcolor="#FDE2E2" color="#B42318"];
+   gd [label="Guidance Engine\ndescription · precautions\nspecialist · disclaimer"];
+   hs [label="History Service\nper-user CRUD"];
+   ad [label="Model Admin Service\nretrain · version · model card"]; }
+ subgraph cluster_d { label="DATA LAYER"; fontname="Arial Bold"; fontsize=12; fontcolor="#002060"; style="rounded,filled"; fillcolor="#F7F8FC"; color="#B8C2DE";
+   db [label="Relational DB\nSQLite (dev) / PostgreSQL (prod)\nusers · predictions · audit_log" shape=cylinder fillcolor="#E8F5E9" color="#2E7D32"];
+   reg [label="Model Registry\njoblib artefact + model_card.json" shape=cylinder fillcolor="#E8F5E9" color="#2E7D32"];
+   kb [label="Knowledge Base\n131 symptoms · 41 diseases\nseverity · precautions" shape=cylinder fillcolor="#E8F5E9" color="#2E7D32"]; }
+ user -> ui [label=" HTTPS"]; admin -> ui;
+ ui -> ngx [label=" REST/JSON"]; ngx -> api;
+ api -> nlp; api -> ml; api -> tri; api -> gd; api -> hs; api -> ad;
+ nlp -> ml [style=dashed label=" symptom vector"]; ml -> gd [style=dashed]; tri -> gd [style=dashed];
+ hs -> db; ad -> reg; ml -> reg [style=dashed label=" load"]; gd -> kb; tri -> kb; api -> db [style=dotted label=" audit"];
+}

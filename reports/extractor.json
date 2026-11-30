@@ -1,0 +1,66 @@
+{
+ "synthetic_n": 600,
+ "handwritten_n": 30,
+ "ablation": {
+  "Exact keyword match": {
+   "synthetic": [
+    0.857,
+    0.5463,
+    0.6673
+   ],
+   "handwritten": [
+    0.9492,
+    0.6364,
+    0.7619
+   ]
+  },
+  "+ Lay-term aliases": {
+   "synthetic": [
+    0.9066,
+    0.9127,
+    0.9097
+   ],
+   "handwritten": [
+    0.9425,
+    0.9318,
+    0.9371
+   ]
+  },
+  "+ Fuzzy matching": {
+   "synthetic": [
+    0.9158,
+    0.9908,
+    0.9518
+   ],
+   "handwritten": [
+    0.9551,
+    0.9659,
+    0.9605
+   ]
+  },
+  "+ Negation scoping (full)": {
+   "synthetic": [
+    0.9995,
+    0.9903,
+    0.9949
+   ],
+   "handwritten": [
+    1.0,
+    0.9659,
+    0.9827
+   ]
+  }
+ },
+ "negation_cases": 187,
+ "negation_leak_rate_full": 0.0,
+ "negation_leak_rate_without_scoping": 1.0,
+ "end_to_end_top1": 0.8867,
+ "end_to_end_top3": 0.9533,
+ "extract_ms": 0.465,
+ "multilingual_handwritten_n": 11,
+ "multilingual_prf": [
+  1.0,
+  1.0,
+  1.0
+ ]
+}

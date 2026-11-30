@@ -1,0 +1,155 @@
+[
+ {
+  "text": "swollen legs, swollen blood vessels, muscle cramps, exhausted and prominent veins on calf",
+  "gold": [
+   "swollen_legs",
+   "swollen_blood_vessels",
+   "cramps",
+   "fatigue",
+   "prominent_veins_on_calf"
+  ],
+  "disease": "Varicose veins",
+  "negated": null
+ },
+ {
+  "text": "my son has weak muscles and painful walking since yesterday",
+  "gold": [
+   "muscle_weakness",
+   "painful_walking"
+  ],
+  "disease": "Arthritis",
+  "negated": null
+ },
+ {
+  "text": "I have itching, fatigue, yellow eyes, dont feel like eating and dark pee.",
+  "gold": [
+   "itching",
+   "fatigue",
+   "yellowing_of_eyes",
+   "loss_of_appetite",
+   "dark_urine"
+  ],
+  "disease": "Hepatitis B",
+  "negated": null
+ },
+ {
+  "text": "symptoms: red patches on skin, scratching and dischromic patches but no fluid overload",
+  "gold": [
+   "skin_rash",
+   "itching",
+   "dischromic_patches"
+  ],
+  "disease": "Fungal infection",
+  "negated": "fluid_overload"
+ },
+ {
+  "text": "my son has high fever and breathlessness since yesterday",
+  "gold": [
+   "high_fever",
+   "breathlessness"
+  ],
+  "disease": "Pneumonia",
+  "negated": null
+ },
+ {
+  "text": "I have been suffering from lost weight, dark pee and abdomen pain for the past two days.. I do not have patches in throat",
+  "gold": [
+   "weight_loss",
+   "dark_urine",
+   "abdominal_pain"
+  ],
+  "disease": "Jaundice",
+  "negated": "patches_in_throat"
+ },
+ {
+  "text": "trhowing up, breathlessness and sweating a lot",
+  "gold": [
+   "vomiting",
+   "breathlessness",
+   "sweating"
+  ],
+  "disease": "Heart attack",
+  "negated": null
+ },
+ {
+  "text": "Doctor, I get losing weight, fatigue and yellowish skin frequently",
+  "gold": [
+   "weight_loss",
+   "fatigue",
+   "yellowish_skin"
+  ],
+  "disease": "Jaundice",
+  "negated": null
+ },
+ {
+  "text": "Feeling tiredness and rusty sputum from morning",
+  "gold": [
+   "fatigue",
+   "rusty_sputum"
+  ],
+  "disease": "Pneumonia",
+  "negated": null
+ },
+ {
+  "text": "symptoms: irritable, weight loss, mood changes and weak muscles",
+  "gold": [
+   "irritability",
+   "weight_loss",
+   "mood_swings",
+   "muscle_weakness"
+  ],
+  "disease": "Hyperthyroidism",
+  "negated": null
+ },
+ {
+  "text": "loss of balance and headache",
+  "gold": [
+   "loss_of_balance",
+   "headache"
+  ],
+  "disease": "Hypertension",
+  "negated": null
+ },
+ {
+  "text": "shaking, chills and continuous senezing",
+  "gold": [
+   "shivering",
+   "chills",
+   "continuous_sneezing"
+  ],
+  "disease": "Allergy",
+  "negated": null
+ },
+ {
+  "text": "I have fatigue, coma, abdominal pain and stomach bleeding.",
+  "gold": [
+   "fatigue",
+   "coma",
+   "abdominal_pain",
+   "stomach_bleeding"
+  ],
+  "disease": "Hepatitis E",
+  "negated": null
+ },
+ {
+  "text": "symptoms: extra marital contacts and muscle wasting",
+  "gold": [
+   "extra_marital_contacts",
+   "muscle_wasting"
+  ],
+  "disease": "AIDS",
+  "negated": null
+ },
+ {
+  "text": "silver like dusting, small dents in nails, peeling skin, skin rash and joint ache",
+  "gold": [
+   "silver_like_dusting",
+   "small_dents_in_nails",
+   "skin_peeling",
+   "skin_rash",
+   "joint_pain"
+  ],
+  "disease": "Psoriasis",
+  "negated": null
+ }
+]

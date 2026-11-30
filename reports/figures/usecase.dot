@@ -1,0 +1,13 @@
+graph G { rankdir=LR; pad=0.3; nodesep=0.18; ranksep=1.1;
+ node [fontname="Arial" fontsize=12];
+ u [label="User /\nPatient" shape=box style="rounded,filled" fillcolor="#FFF4D6" color="#C98A00"];
+ a [label="Administrator" shape=box style="rounded,filled" fillcolor="#FFF4D6" color="#C98A00"];
+ subgraph cluster_s { label="DiagnoGen System"; fontname="Arial Bold"; fontsize=12; fontcolor="#002060"; style="rounded"; color="#1F3A93";
+  node [shape=ellipse style=filled fillcolor="#EEF2FB" color="#1F3A93"];
+  f1 [label="FR1 Register / Log in"]; f2 [label="FR2 Enter symptoms\n(text / checklist)"]; f3 [label="FR3 Validate input"];
+  f4 [label="FR4 Extract symptoms (NLP)"]; f5 [label="FR5 Predict disease (top-3)"]; f6 [label="FR6 Confidence & abstain"];
+  f7 [label="FR7 Emergency alert" fillcolor="#FDE2E2" color="#B42318"]; f8 [label="FR8 Healthcare guidance"]; f9 [label="FR9 View results dashboard"];
+  f10 [label="FR10 View / delete history"]; f11 [label="FR11 Manage & retrain model"]; }
+ u -- f1; u -- f2; u -- f9; u -- f10; a -- f1; a -- f11;
+ f2 -- f3 [style=dashed label="«include»" fontsize=9]; f2 -- f4 [style=dashed]; f4 -- f5 [style=dashed]; f5 -- f6 [style=dashed]; f5 -- f7 [style=dashed]; f5 -- f8 [style=dashed];
+}

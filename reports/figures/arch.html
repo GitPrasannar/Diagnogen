@@ -1,0 +1,33 @@
+<html><head><link rel="stylesheet" href="base.css"></head><body><div class="wrap" style="width:1240px">
+<div class="layer"><div class="lab">CLIENT</div><div class="row">
+ <div class="box y"><b>Patient / User</b><span>Desktop or mobile browser · free-text or checklist symptom entry</span></div>
+ <div class="box y"><b>Administrator</b><span>Model steward · views model card · triggers versioned retraining</span></div></div></div>
+<div class="arrow"><i>⇅</i> HTTPS (TLS 1.2+)</div>
+<div class="layer"><div class="lab">PRESENTATION</div><div class="row">
+ <div class="box"><b>Streamlit Web UI</b><span>Login / Register · Symptom entry · Results dashboard · History · Admin console</span></div>
+ <div class="box"><b>Nginx Reverse Proxy</b><span>TLS termination · routing / → UI, /api → API · gzip · request size limits</span></div></div></div>
+<div class="arrow"><i>⇅</i> REST / JSON over HTTP · Bearer JWT</div>
+<div class="layer"><div class="lab">API GATEWAY<br>(FastAPI)</div><div class="row">
+ <div class="box"><b>Auth &amp; RBAC</b><span>PBKDF2-SHA256 hashing · HS256 JWT (30 min) · user / admin roles</span></div>
+ <div class="box"><b>Validation</b><span>Pydantic schemas · length 3–1000 · unknown-ID rejection</span></div>
+ <div class="box"><b>Middleware</b><span>Rate limit 60/min · timing header · safe error handler</span></div>
+ <div class="box"><b>Router /api/v1</b><span>auth · symptoms · predict · history · admin · health</span></div></div></div>
+<div class="arrow"><i>⇅</i> in-process service calls</div>
+<div class="layer"><div class="lab">INTELLIGENCE<br>&amp; SERVICES</div><div class="row">
+ <div class="box bl"><b>NLP Extractor</b><span>n-gram lexicon · 160+ lay-term aliases · fuzzy ≥85 · negation scope</span></div>
+ <div class="box bl"><b>Prediction Engine</b><span>Random Forest, 100 trees · dropout-augmented · top-3 · abstain &lt;0.40</span></div>
+ <div class="box r"><b>Red-flag Triage</b><span>10 critical symptoms · severity score ≥30 → urgent</span></div>
+ <div class="box"><b>Guidance Engine</b><span>KB description · precautions · specialist · disclaimer</span></div>
+ <div class="box"><b>History &amp; Admin</b><span>per-user CRUD · retrain · model versioning</span></div></div></div>
+<div class="arrow"><i>⇅</i> SQL (parameterised) · file I/O</div>
+<div class="layer"><div class="lab">DATA</div><div class="row">
+ <div class="box g"><b>Relational DB</b><span>SQLite (dev) / PostgreSQL (prod) · users · predictions · audit_log · model_registry</span></div>
+ <div class="box g"><b>Model Registry</b><span>joblib artefact · model_card.json · data hash · version tag</span></div>
+ <div class="box g"><b>Knowledge Base</b><span>131 symptoms · 41 diseases · severity weights · precautions · specialists</span></div></div></div>
+<div class="arrow"><i>⇅</i> containers</div>
+<div class="layer" style="margin-bottom:0"><div class="lab">DEPLOYMENT</div><div class="row">
+ <div class="box"><b>Docker Compose</b><span>nginx · diagnogen-ui · diagnogen-api · named volumes</span></div>
+ <div class="box"><b>Cloud host</b><span>Render / AWS EC2 · Ubuntu 22.04 LTS</span></div>
+ <div class="box"><b>CI/CD</b><span>GitHub Actions · pytest + coverage · image build</span></div>
+ <div class="box"><b>Observability</b><span>structured logs · /health probe · latency header</span></div></div></div>
+</div></body></html>

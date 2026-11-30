@@ -1,0 +1,14 @@
+digraph G { rankdir=LR; nodesep=0.3; ranksep=0.35; pad=0.25;
+ node [shape=box style="rounded,filled" fontname="Arial" fontsize=12 color="#1F3A93" fillcolor="#EEF2FB" penwidth=1.2 margin="0.14,0.08"];
+ edge [color="#44546A" penwidth=1.2 arrowsize=0.7];
+ r [label="Public corpus\n4,920 rows\n132 cols · 41 classes" shape=cylinder fillcolor="#E8F5E9" color="#2E7D32"];
+ c [label="Cleaning\nfix names · merge\nduplicate column"];
+ d [label="De-duplication\n305 unique profiles\n(93.8% duplicates)" fillcolor="#FFF4D6" color="#C98A00"];
+ s [label="Repeated stratified\n5-fold × 3 CV\n(15 folds)"];
+ a [label="Symptom-dropout\naugmentation\n20 copies · 0–60%\n(train folds only)" fillcolor="#DCE6F8"];
+ m [label="Model zoo\nNB · LR · DT · KNN\nSVM · RF · RF+aug"];
+ e [label="Stress evaluation\n0–70% symptoms\nmissing · 10 draws"];
+ k [label="Selection\naccuracy · F1 · top-3\nlatency · size"];
+ p [label="Registry\njoblib + model card\nversion · hash" shape=cylinder fillcolor="#E8F5E9" color="#2E7D32"];
+ r->c->d->s->a->m->e->k->p;
+}

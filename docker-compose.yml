@@ -1,0 +1,19 @@
+services:
+  api:
+    build: { context: ., dockerfile: deploy/Dockerfile.api }
+    environment:
+      DIAGNOGEN_DB: /data/db/diagnogen.db
+      DIAGNOGEN_JWT_SECRET: ${DIAGNOGEN_JWT_SECRET:?set a strong secret}
+    volumes: [ "dbdata:/data/db" ]
+    restart: unless-stopped
+  ui:
+    build: { context: ., dockerfile: deploy/Dockerfile.ui }
+    environment: { DIAGNOGEN_API: "http://api:8000/api/v1" }
+    depends_on: [ api ]
+    restart: unless-stopped
+  nginx:
+    image: nginx:1.27-alpine
+    ports: [ "80:80", "443:443" ]
+    volumes: [ "./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro", "./deploy/certs:/etc/nginx/certs:ro" ]
+    depends_on: [ ui, api ]
+volumes: { dbdata: {} }

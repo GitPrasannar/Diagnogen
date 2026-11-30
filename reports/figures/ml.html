@@ -1,0 +1,13 @@
+<html><head><link rel="stylesheet" href="base.css"></head><body><div class="wrap" style="width:1240px;padding:26px 40px 22px 26px">
+<div class="steps">
+<div class="st" style="border-color:#2E7D32;background:#EAF6EC"><div class="n">1</div><b>Public corpus</b><span>4,920 rows · 132 binary symptom columns · 41 disease labels</span></div>
+<div class="st"><div class="n">2</div><b>Cleaning</b><span>Fix 5 malformed names · merge duplicated column → 131 features</span></div>
+<div class="st" style="border-color:#C98A00;background:#FFF7E0"><div class="n">3</div><b>Leakage audit</b><span>Only 305 unique profiles (93.8% duplicates); 100% of random-split test rows also in train</span></div>
+<div class="st down"><div class="n">4</div><b>Protocol</b><span>Repeated stratified 5-fold × 3 on unique profiles (15 folds)</span></div>
+<div class="st" style="grid-column:4;grid-row:2;background:#E3EBFA"><div class="n">5</div><b>Dropout augmentation</b><span>20 partial copies per training profile, 0–60% symptoms removed (train folds only)</span></div>
+<div class="st" style="grid-column:3;grid-row:2"><div class="n">6</div><b>Model zoo</b><span>Naive Bayes · LR · Decision Tree · KNN · SVM · RF · RF + augmentation</span></div>
+<div class="st" style="grid-column:2;grid-row:2"><div class="n">7</div><b>Stress test</b><span>Test folds with 0–70% of symptoms hidden, 10 random draws each</span></div>
+<div class="st end" style="grid-column:1;grid-row:2;border-color:#2E7D32;background:#EAF6EC"><div class="n">8</div><b>Select &amp; register</b><span>Accuracy, macro-F1, top-3, latency, size → joblib + model card</span></div>
+</div></div>
+<style>.steps .st[style*="grid-row:2"]:not(.down):not(.end):after{content:"←";right:auto;left:-25px}</style>
+</body></html>
