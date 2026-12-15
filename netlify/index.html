@@ -100,41 +100,52 @@
 const AUTO_DEFAULT = location.hostname.includes("netlify.app")
   ? "https://diagnogen-api.onrender.com/api/v1"
   : "http://127.0.0.1:8000/api/v1";
-const DEFAULT_API = localStorage.getItem("dg_api") || AUTO_DEFAULT;
-const apiInput = document.getElementById("apiUrl");
-apiInput.value = DEFAULT_API;
 function normApi(u) {
-  u = u.trim().replace(/\/+$/, "");
+  u = (u || "").trim().replace(/\/+$/, "");
   if (u && !u.endsWith("/api/v1")) u += "/api/v1";
   return u;
 }
+const DEFAULT_API = normApi(localStorage.getItem("dg_api") || AUTO_DEFAULT);
+const apiInput = document.getElementById("apiUrl");
+apiInput.value = DEFAULT_API;
 apiInput.addEventListener("change", () => {
   apiInput.value = normApi(apiInput.value);
   localStorage.setItem("dg_api", apiInput.value);
-  checkHealth();
+  checkHealth(1);
 });
 
 let TOKEN = localStorage.getItem("dg_token") || "";
 let SYMPTOMS = [];
+let _healthTimer = null;
 
 async function api(path, opts = {}) {
   const base = normApi(apiInput.value);
   const headers = { "Content-Type": "application/json", ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) };
   const r = await fetch(base + path, { ...opts, headers });
-  const data = r.status !== 204 && r.headers.get("content-type")?.includes("json") ? await r.json() : null;
+  const isJson = r.headers.get("content-type")?.includes("json");
+  const data = r.status !== 204 && isJson ? await r.json() : null;
   if (!r.ok) throw new Error(data?.detail || `HTTP ${r.status}`);
   return data;
 }
 
-async function checkHealth() {
+async function checkHealth(attempt = 1) {
+  if (_healthTimer) { clearTimeout(_healthTimer); _healthTimer = null; }
   const b = document.getElementById("statusBadge");
   try {
     const h = await api("/health");
     b.textContent = `Online · ${h.model_version}`;
     b.className = "pill";
   } catch {
-    b.textContent = "Backend Offline";
-    b.className = "pill red";
+    if (attempt <= 15) {
+      b.textContent = `Waking backend (${attempt}/15)...`;
+      b.className = "pill";
+      _healthTimer = setTimeout(() => checkHealth(attempt + 1), 4000);
+    } else {
+      b.textContent = "Backend Offline (click to retry)";
+      b.className = "pill red";
+      b.style.cursor = "pointer";
+      b.onclick = () => checkHealth(1);
+    }
   }
 }
 
